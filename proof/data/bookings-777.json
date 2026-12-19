@@ -1,0 +1,261 @@
+{
+  "today": "2026-12-19",
+  "writer": "qwen2.5:7b",
+  "cases": [
+    {
+      "facts": {
+        "name": null,
+        "en": false,
+        "depart": "2026-12-24",
+        "ret": "2026-12-28",
+        "departPhrase": "24/12",
+        "returnPhrase": "28-12",
+        "postcode": "1084 XL",
+        "count": 2,
+        "size": null
+      },
+      "message": "Hoi, ik ga op 24/12 vertrekken en kom pas op 28-12 terug. Ik woon in 1084 XL en wil graag 2 koffers huren. Hoewel, ik neem er 2 normale om te besparen. Bedankt!",
+      "expected": "accept:2026-12-24..2026-12-28x2"
+    },
+    {
+      "facts": {
+        "name": "Daan",
+        "en": false,
+        "depart": "2026-12-23",
+        "ret": "2026-12-28",
+        "departPhrase": "23/12",
+        "returnPhrase": "28 december",
+        "postcode": "1075 XL",
+        "count": 1,
+        "size": null
+      },
+      "message": "Hoi, ik wil een koffer huur voor mijn reis. Ik vertrek op 23/12 en kom pas 28 december terug. Ik woon in 1075 XL en ik ga er maar 1 koffer huren. Geen zorgen over de grootte. Bedankt!",
+      "expected": "accept:2026-12-23..2026-12-28x1"
+    },
+    {
+      "facts": {
+        "name": null,
+        "en": false,
+        "depart": "2027-03-09",
+        "ret": "2027-03-22",
+        "departPhrase": "9-3",
+        "returnPhrase": "22 maa",
+        "postcode": "1095 XL",
+        "count": 1,
+        "size": null
+      },
+      "message": "Hallo, ik ga van 9-3 vertrek en kom op 22 maart terug. Ik wil een koffer hiren voor een paar dagen. Mijn postcode is 1095 XL. Pas op voor de regen! 🌧️",
+      "expected": "accept:2027-03-09..2027-03-22x1"
+    },
+    {
+      "facts": {
+        "name": "Joris",
+        "en": false,
+        "depart": "2027-03-09",
+        "ret": "2027-03-13",
+        "departPhrase": "9 maa",
+        "returnPhrase": "4 dagen",
+        "postcode": "1033 XL",
+        "count": 1,
+        "size": null
+      },
+      "message": "Hoi, ik wil een koffer huren voor 4 dagen vanaf 9 maart. Ik kom vanuit 1033 XL. Eentje is genoeg. Bedankt!",
+      "expected": "accept:2027-03-09..2027-03-13x1"
+    },
+    {
+      "facts": {
+        "name": "Emma",
+        "en": false,
+        "depart": "2027-02-20",
+        "ret": "2027-03-03",
+        "departPhrase": "20 feb",
+        "returnPhrase": "3 maart",
+        "postcode": "1085 KT",
+        "count": 2,
+        "size": "cabin"
+      },
+      "message": "Hoi, ik wil 2 koffers en 1 handbagage koffer huur van 20 februari tot 3 maart. Mijn postcode is 1085 KT in Amsterdam. Kunnen jullie dat regelen?",
+      "expected": "accept:2027-02-20..2027-03-03x2"
+    },
+    {
+      "facts": {
+        "name": "Joris",
+        "en": false,
+        "depart": "2027-01-30",
+        "ret": "2027-02-11",
+        "departPhrase": "30/1",
+        "returnPhrase": "12 dagen",
+        "postcode": "1089 KT",
+        "count": 1,
+        "size": "cabin"
+      },
+      "message": "Hoi, ik wil graag een koffer hiren voor 12 dagen vanaf 30/1. Heb ik een cabin suitcase? Ik woon in 1089 KT.",
+      "expected": "accept:2027-01-30..2027-02-11x1"
+    },
+    {
+      "facts": {
+        "name": null,
+        "en": false,
+        "depart": "2027-03-09",
+        "ret": "2027-03-20",
+        "departPhrase": "9 maa",
+        "returnPhrase": null,
+        "postcode": "1041 AB",
+        "count": 1,
+        "size": "cabin"
+      },
+      "message": "Hoi, ik neem voor 9 maart een koffer van u in Amsterdam. Ik neem een cabin/schakelkoffer. Postcode is 1041 AB. Bedankt!",
+      "expected": "ask:returnDate"
+    },
+    {
+      "facts": {
+        "name": "Lisa",
+        "en": false,
+        "depart": "2027-01-10",
+        "ret": "2027-01-23",
+        "departPhrase": "zondag 10 januari",
+        "returnPhrase": "13 dagen",
+        "postcode": "1048 RS",
+        "count": 2,
+        "size": "cabin"
+      },
+      "message": "Hoi, ik wil een koffer en een cabin-handelige koffer huur voor 13 dagen. Ik vertrek zondag 10 januari. Mijn postcode is 1048 RS in Amsterdam. Kan dat?",
+      "expected": "accept:2027-01-10..2027-01-23x2"
+    },
+    {
+      "facts": {
+        "name": "Joris",
+        "en": false,
+        "depart": "2027-02-11",
+        "ret": "2027-02-19",
+        "departPhrase": "11-2",
+        "returnPhrase": null,
+        "postcode": "1038 AB",
+        "count": 1,
+        "size": "cabin"
+      },
+      "message": "Joris, 1038 AB vertrek op 11-2. Kan ik een cabin/slaapzakkeuze pak? Dankjewel!",
+      "expected": "ask:returnDate"
+    },
+    {
+      "facts": {
+        "name": null,
+        "en": false,
+        "depart": "2027-03-07",
+        "ret": "2027-03-12",
+        "departPhrase": "7-3",
+        "returnPhrase": "12 maart",
+        "postcode": "1431 AB",
+        "count": 1,
+        "size": "cabin"
+      },
+      "message": "Hoi, ik ga op reis vanaf 7-3 en kom terug op 12 maart. Zou ik een koffer kunnen huren voor een cabintype? Mijn postcode is 1431 AB.",
+      "expected": "decline:outside_area"
+    },
+    {
+      "facts": {
+        "name": null,
+        "en": false,
+        "depart": "2027-02-07",
+        "ret": "2027-02-18",
+        "departPhrase": "7 feb",
+        "returnPhrase": "donderdag 18 februari",
+        "postcode": "1041 AB",
+        "count": 1,
+        "size": null
+      },
+      "message": "Hoi, we vertrekken op 7 februari en komen weer terug op donderdag 18 februari. Kan jij een koffer huren voor die duur? We wonen in 1041 AB Amsterdam. Bedankt!",
+      "expected": "accept:2027-02-07..2027-02-18x1"
+    },
+    {
+      "facts": {
+        "name": "Emma",
+        "en": false,
+        "depart": "2026-12-23",
+        "ret": "2026-12-27",
+        "departPhrase": "23/12",
+        "returnPhrase": "4 dagen",
+        "postcode": "1020 KT",
+        "count": 1,
+        "size": "cabin"
+      },
+      "message": "Hey there! Ik wil graag een hand-laguisaine huren voor 4 dagen vanaf 23/12. Ik woon in 1020 KT. Kan dat? 👍",
+      "expected": "accept:2026-12-23..2026-12-27x1"
+    },
+    {
+      "facts": {
+        "name": "Emma",
+        "en": false,
+        "depart": "2027-01-23",
+        "ret": "2027-02-01",
+        "departPhrase": "23 januari",
+        "returnPhrase": null,
+        "postcode": "1057 KT",
+        "count": 1,
+        "size": "large"
+      },
+      "message": "Hoi, ik wil een koffer van u huren voor mijn reis van 23 januari. Mag dat een grote koffer zijn? Ik woon in 1057 KT.",
+      "expected": "ask:returnDate"
+    },
+    {
+      "facts": {
+        "name": "Lisa",
+        "en": false,
+        "depart": "2027-02-11",
+        "ret": "2027-02-22",
+        "departPhrase": "donderdag 11 februari",
+        "returnPhrase": "11 dagen",
+        "postcode": "1076 GH",
+        "count": 1,
+        "size": "large"
+      },
+      "message": "Hallo, ik wil graag een reisverhuur koffer huren voor mijn reis van donderdag 11 februari. Ik ben 11 dagen weg en heb 1 grote koffer. Mijn postcode is 1076 GH. Kan dat?",
+      "expected": "decline:size_on_request"
+    },
+    {
+      "facts": {
+        "name": "Sanne",
+        "en": false,
+        "depart": "2027-03-11",
+        "ret": "2027-03-18",
+        "departPhrase": "11-3",
+        "returnPhrase": "7 dagen",
+        "postcode": "1097 RS",
+        "count": 2,
+        "size": "cabin"
+      },
+      "message": "Sanne hier, komende 11-3. Ik heb 7 dagen nodig voor 2 reissuiteren en 1 cabine. Zit het in 1097 RS?",
+      "expected": "accept:2027-03-11..2027-03-18x2"
+    },
+    {
+      "facts": {
+        "name": "Yusuf",
+        "en": false,
+        "depart": "2027-03-19",
+        "ret": "2027-03-21",
+        "departPhrase": "19-3",
+        "returnPhrase": "zondag 21 maart",
+        "postcode": "1022 KT",
+        "count": 1,
+        "size": null
+      },
+      "message": "Hoi, ik wil graag een koffer huren voor mijn reis. Ik vertrek op 19-3 en kom zondag 21 maart terug. Mijn postcode is 1022 KT in Amsterdam. Heb je een middelgrote koffer voor 1 dag beschikbaar?",
+      "expected": "accept:2027-03-19..2027-03-21x1"
+    },
+    {
+      "facts": {
+        "name": null,
+        "en": false,
+        "depart": "2027-03-06",
+        "ret": "2027-03-13",
+        "departPhrase": "zaterdag 6 maart",
+        "returnPhrase": "13/3",
+        "postcode": null,
+        "count": 1,
+        "size": "cabin"
+      },
+      "message": "Hoi, we vertrekken zaterdag 6 maart en zijn 13/3 terug. Kan jullie ons een koffer van het type cabin/lagerruimte huren? Bedankt!",
+      "expected": "ask:postcode"
+    }
+  ]
+}

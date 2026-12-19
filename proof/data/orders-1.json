@@ -1,0 +1,655 @@
+{
+  "seed": 1,
+  "writer": "qwen2.5:7b",
+  "cases": [
+    {
+      "order": {
+        "number": "PO-24017",
+        "currency": "EUR",
+        "requestedDate": "2027-01-23",
+        "lines": [
+          {
+            "sku": "AL-40",
+            "description": "Aardlekschakelaar 40A",
+            "qty": 100,
+            "unitPrice": 47.5
+          },
+          {
+            "sku": "RL-9",
+            "description": "Rail 3m",
+            "qty": 100,
+            "unitPrice": 21
+          },
+          {
+            "sku": "BU-16",
+            "description": "Buis 16mm (3m)",
+            "qty": 200,
+            "unitPrice": 1.95
+          },
+          {
+            "sku": "EB-2",
+            "description": "Eindkap",
+            "qty": 25,
+            "unitPrice": 0.6
+          }
+        ]
+      },
+      "text": "Bestellingnummer: PO-24017\n\nBestelbevestiging:\n\nArtikelnummer: AL-40, Aardlekschakelaar 40A, Aantal: 100, Prijs per stuk: €47,50\nArtikelnummer: RL-9, Rail 3m, Aantal: 100, Prijs per stuk: €21,00\nArtikelnummer: BU-16, Buis 16mm (3m), Aantal: 200, Prijs per stuk: €2,11\nArtikelnummer: EB-2, Eindkap, Aantal: 25, Prijs per stuk: €0,60\n\nTotaalbedrag (excl. BTW): €7377,00\nLeveringsdatum bevestigd: 23-01-2027",
+      "expected": [
+        "price",
+        "total_mismatch"
+      ]
+    },
+    {
+      "order": {
+        "number": "PO-24017",
+        "currency": "EUR",
+        "requestedDate": "2027-02-12",
+        "lines": [
+          {
+            "sku": "AL-40",
+            "description": "Aardlekschakelaar 40A",
+            "qty": 200,
+            "unitPrice": 47.5
+          },
+          {
+            "sku": "KB-1042",
+            "description": "Kabelgoot 2m",
+            "qty": 200,
+            "unitPrice": 12.5
+          }
+        ]
+      },
+      "text": "Order Confirmation\n\nDear Valued Customer,\n\nThank you for your purchase order PO-24017. Below are the details of your order.\n\nOrder Details:\n1. Article: KB-1042, Kabelgoot 2m, Quantity: 200, Unit Price: €12.50\n2. Article: SL-220, Schroef M6 (doos), Quantity: 5, Unit Price: €8.95\n\nOrder Total (Excl. VAT): €2544.75\n\nWe are pleased to inform you that your order will be delivered on February 12, 2027.\n\nShould you have any questions or require further information, please do not hesitate to contact us.\n\nBest regards,\n[Invented Company Name]\n\n[Invented Company Address]\n[Invented Company Contact Information]",
+      "expected": [
+        "extra_line",
+        "missing_line"
+      ]
+    },
+    {
+      "order": {
+        "number": "PO-24017",
+        "currency": "EUR",
+        "requestedDate": "2027-02-14",
+        "lines": [
+          {
+            "sku": "BU-16",
+            "description": "Buis 16mm (3m)",
+            "qty": 25,
+            "unitPrice": 1.95
+          },
+          {
+            "sku": "PV-300",
+            "description": "Paneelklem",
+            "qty": 25,
+            "unitPrice": 1.15
+          },
+          {
+            "sku": "WD-15",
+            "description": "Wanddoos",
+            "qty": 10,
+            "unitPrice": 2.4
+          }
+        ]
+      },
+      "text": "Beste klant,\n\nBedankt voor uw bestelling met bestelnummer PO-24017. Hierbij uw bestelbevestiging.\n\nBesteloverzicht:\n\nArtikel 1: BU-16, Buis 16mm (3m) - 25 stukken x €1,95 = €48,75\nArtikel 2: PV-300, Paneelklem - 25 stukken x €1,15 = €28,75\nArtikel 3: WD-15, Wanddoos - 10 stukken x €2,40 = €24,00\n\nTotaal (excl. BTW): €101,50\n\nGeleverd op: 21-02-2027\n\nWilt u nog iets aanpassen of hebben u nog vragen? Laat het ons weten.\n\nMet vriendelijke groet,\n\nElastiek Supply B.V.\n\nPlaats naast uw bestelbestand voor toekomstige verwijzingen.",
+      "expected": [
+        "late"
+      ]
+    },
+    {
+      "order": {
+        "number": "PO-24017",
+        "currency": "EUR",
+        "requestedDate": "2027-01-31",
+        "lines": [
+          {
+            "sku": "SP-5",
+            "description": "LED-spot 5W",
+            "qty": 10,
+            "unitPrice": 6.75
+          },
+          {
+            "sku": "AL-40",
+            "description": "Aardlekschakelaar 40A",
+            "qty": 50,
+            "unitPrice": 47.5
+          },
+          {
+            "sku": "LD-40",
+            "description": "LED-armatuur 40W",
+            "qty": 40,
+            "unitPrice": 64
+          }
+        ]
+      },
+      "text": "Beste Klant, Uw bestelnummer PO-24017 is bevestigd. Hierbij uw orderdetails: Artikel SP-5, LED-spot 5W, 10 stuks, €6,75 per stuk. Artikel AL-40, Aardlekschakelaar 40A, 50 stuks, €47,50 per stuk. Artikel LD-40, LED-armatuur 40W, 40 stuks, €64,00 per stuk. Totaal (excl. BTW): €5002,50. Liefst bevestigen we dat het bevestigde leverdatum 3-2-2027 is. Als u vragen heeft, neemt u dan gerust contact met ons op. Bedankt voor uw bestelling. Met vriendelijke groet, Uw sales-team van EclairProfi",
+      "expected": [
+        "late"
+      ]
+    },
+    {
+      "order": {
+        "number": "PO-24017",
+        "currency": "EUR",
+        "requestedDate": "2027-02-04",
+        "lines": [
+          {
+            "sku": "EB-2",
+            "description": "Eindkap",
+            "qty": 50,
+            "unitPrice": 0.6
+          },
+          {
+            "sku": "BU-16",
+            "description": "Buis 16mm (3m)",
+            "qty": 20,
+            "unitPrice": 1.95
+          },
+          {
+            "sku": "SL-220",
+            "description": "Schroef M6 (doos)",
+            "qty": 20,
+            "unitPrice": 8.95
+          }
+        ]
+      },
+      "text": "Bestelverificatie e-mail voor bestelnummer: PO-24017\n\nBeste klant,\n\nBedankt voor uw recente bestelling. Hierbij verzenden wij de confirmatie met uw bestelgegevens.\n\nBestelgegevens:\n- Bestelnummer: PO-24017\n- Verwachte leverdatum: 07-02-2027\n\nLijst van bestelde artikelen:\n1. Artikel: EB-2, Eindkap, Aantal: 50, Prijs per stuk: 0,60 EUR\n2. Artikel: BU-16, Buis 16mm (3m), Aantal: 20, Prijs per stuk: 1,95 EUR\n3. Artikel: SL-220, Schroef M6 (doos), Aantal: 20, Prijs per stuk: 8,95 EUR\n\nTotaalbedrag (excl. BTW): 248,00 EUR\n\nWij zullen u op de hoogte houden over de levering van uw bestelling. Indien u vragen heeft, aarzel dan niet om ons te contacteren.\n\nMet vriendelijke groet,\nEindkappex\n[Adres]\n[Telefoonnummer]\n[E-mailadres]",
+      "expected": [
+        "late"
+      ]
+    },
+    {
+      "order": {
+        "number": "PO-24017",
+        "currency": "EUR",
+        "requestedDate": "2027-02-12",
+        "lines": [
+          {
+            "sku": "SL-220",
+            "description": "Schroef M6 (doos)",
+            "qty": 200,
+            "unitPrice": 8.95
+          },
+          {
+            "sku": "KB-1042",
+            "description": "Kabelgoot 2m",
+            "qty": 200,
+            "unitPrice": 12.5
+          },
+          {
+            "sku": "AL-40",
+            "description": "Aardlekschakelaar 40A",
+            "qty": 20,
+            "unitPrice": 47.5
+          },
+          {
+            "sku": "RL-9",
+            "description": "Rail 3m",
+            "qty": 40,
+            "unitPrice": 21
+          }
+        ]
+      },
+      "text": "Bestelverificatiebriefje voor klant: Bestelnummer: PO-24017\nGeverifieerde leverdatum: 15-02-2027\nLijst met artikelen en prijzen:\n- Artikelnummer SL-220, Schroef M6 (doos): 160 x €8,95\n- Artikelnummer KB-1042, Kabelgoot 2m: 200 x €12,50\n- Artikelnummer AL-40, Aardlekschakelaar 40A: 15 x €47,50\n- Artikelnummer PV-300, Paneelklem: 5 x €1,15\nTotaalbedrag ex. BTW: €4650,25",
+      "expected": [
+        "extra_line",
+        "late",
+        "missing_line",
+        "qty",
+        "qty"
+      ]
+    },
+    {
+      "order": {
+        "number": "PO-24017",
+        "currency": "EUR",
+        "requestedDate": "2027-01-14",
+        "lines": [
+          {
+            "sku": "KT-5",
+            "description": "Kabelbinder 200mm (zak)",
+            "qty": 25,
+            "unitPrice": 2.9
+          },
+          {
+            "sku": "SL-220",
+            "description": "Schroef M6 (doos)",
+            "qty": 40,
+            "unitPrice": 8.95
+          },
+          {
+            "sku": "AL-40",
+            "description": "Aardlekschakelaar 40A",
+            "qty": 50,
+            "unitPrice": 47.5
+          }
+        ]
+      },
+      "text": "Beste klant,\n\nWe willen u verzekeren dat uw bestelnummer PO-24017 is bevestigd. Hierbij het overzicht van uw bestelling:\n\nArtikel: KT-5, Kabelbinder 200mm (zak) - Aantal: 25 - Prijs per stuk: €2,90\nArtikel: SL-220, Schroef M6 (doos) - Aantal: 40 - Prijs per stuk: €9,40\nArtikel: AL-40, Aardlekschakelaar 40A - Aantal: 50 - Prijs per stuk: €47,50\nArtikel: WD-15, Wanddoos - Aantal: 10 - Prijs per stuk: €2,40\n\nTotaalbedrag (excl. BTW): €2937,50\n\nWij bevestigen dat uw bestelling in orde is. De bevestigde leverdatum is 09-01-2027.\n\nMet vriendelijke groet,\n\n[Trektoupi] Sales Office\n",
+      "expected": [
+        "extra_line",
+        "price",
+        "total_mismatch"
+      ]
+    },
+    {
+      "order": {
+        "number": "PO-24017",
+        "currency": "EUR",
+        "requestedDate": "2027-02-15",
+        "lines": [
+          {
+            "sku": "SP-5",
+            "description": "LED-spot 5W",
+            "qty": 40,
+            "unitPrice": 6.75
+          },
+          {
+            "sku": "KB-1042",
+            "description": "Kabelgoot 2m",
+            "qty": 200,
+            "unitPrice": 12.5
+          }
+        ]
+      },
+      "text": "Beste klant, Uw bestelnummers PO-24017 zijn geconfireerd. De leverdatum is 15-02-2027. Het volgende is uw besteloverzicht:\nArtikel SP-5, LED-spot 5W, aantal: 40, perstuk: €6,75\nArtikel KB-1042, Kabelgoot 2m, aantal: 200, perstuk: €12,50\nTotaalbedrag excl. BTW: €2770,00\nWe verzoeken u na ontvangst te controleren of alles aanwezig is. Bij vragen neemt u gerust contact met ons op. Met vriendelijke groet, [Bedrijfsnaam]",
+      "expected": []
+    },
+    {
+      "order": {
+        "number": "PO-24017",
+        "currency": "EUR",
+        "requestedDate": "2027-01-11",
+        "lines": [
+          {
+            "sku": "EB-2",
+            "description": "Eindkap",
+            "qty": 50,
+            "unitPrice": 0.6
+          },
+          {
+            "sku": "KB-1042",
+            "description": "Kabelgoot 2m",
+            "qty": 50,
+            "unitPrice": 12.5
+          },
+          {
+            "sku": "AL-40",
+            "description": "Aardlekschakelaar 40A",
+            "qty": 50,
+            "unitPrice": 47.5
+          },
+          {
+            "sku": "SL-220",
+            "description": "Schroef M6 (doos)",
+            "qty": 100,
+            "unitPrice": 8.95
+          }
+        ]
+      },
+      "text": "Beste klant, <br><br>Uw bestelnummers PO-24017 zijn bevestigd. Hierbij het orderoverzicht:<br><br><strong>Artikel EB-2, Eindkap</strong><br>Aantal: 38<br>Prijs: 0,60<br><strong>Artikel KB-1042, Kabelgoot 2m</strong><br>Aantal: 50<br>Prijs: 13,13<br><strong>Artikel AL-40, Aardlekschakelaar 40A</strong><br>Aantal: 50<br>Prijs: 51,30<br><strong>Artikel SL-220, Schroef M6 (doos)</strong><br>Aantal: 100<br>Prijs: 8,95<br><strong>Artikel WD-15, Wanddoos</strong><br>Aantal: 10<br>Prijs: 2,40<br><br>Totaal (excl. BTW): 4163,30<br><br>Bevestigde leverdatum: 6-1-2027<br><br>Wilt u nog iets veranderen? Neem dan gerust contact met ons op. Wij staan klaar om uw vragen te beantwoorden.<br><br>Mits Media Group",
+      "expected": [
+        "extra_line",
+        "price",
+        "price",
+        "qty"
+      ]
+    },
+    {
+      "order": {
+        "number": "PO-24017",
+        "currency": "EUR",
+        "requestedDate": "2027-01-15",
+        "lines": [
+          {
+            "sku": "KB-1042",
+            "description": "Kabelgoot 2m",
+            "qty": 10,
+            "unitPrice": 12.5
+          },
+          {
+            "sku": "RL-9",
+            "description": "Rail 3m",
+            "qty": 40,
+            "unitPrice": 21
+          },
+          {
+            "sku": "PV-300",
+            "description": "Paneelklem",
+            "qty": 100,
+            "unitPrice": 1.15
+          },
+          {
+            "sku": "BU-16",
+            "description": "Buis 16mm (3m)",
+            "qty": 10,
+            "unitPrice": 1.95
+          },
+          {
+            "sku": "EB-2",
+            "description": "Eindkap",
+            "qty": 20,
+            "unitPrice": 0.6
+          }
+        ]
+      },
+      "text": "Order Confirmation\n\nCustomer Order Number: PO-24017\n\nSupplier: TechParts Ltd\n\nDelivery Date: January 15, 2027\n\nOrder Details:\n- Article: KB-1042, Kabelgoot 2m, Quantity: 10, Unit Price: $12.50\n- Article: RL-9, Rail 3m, Quantity: 40, Unit Price: $22.05\n- Article: PV-300, Paneelklem, Quantity: 100, Unit Price: $1.21\n- Article: BU-16, Buis 16mm (3m), Quantity: 10, Unit Price: $1.95\n- Article: EB-2, Eindkap, Quantity: 20, Unit Price: $0.60\n\nOrder Total (excl. VAT): $1159.50\n\nThank you for your order.\n\nTechParts Ltd",
+      "expected": [
+        "price",
+        "price"
+      ]
+    },
+    {
+      "order": {
+        "number": "PO-24017",
+        "currency": "EUR",
+        "requestedDate": "2027-02-18",
+        "lines": [
+          {
+            "sku": "RL-9",
+            "description": "Rail 3m",
+            "qty": 200,
+            "unitPrice": 21
+          },
+          {
+            "sku": "SL-220",
+            "description": "Schroef M6 (doos)",
+            "qty": 20,
+            "unitPrice": 8.95
+          },
+          {
+            "sku": "PV-300",
+            "description": "Paneelklem",
+            "qty": 20,
+            "unitPrice": 1.15
+          },
+          {
+            "sku": "BU-16",
+            "description": "Buis 16mm (3m)",
+            "qty": 100,
+            "unitPrice": 1.95
+          },
+          {
+            "sku": "LD-40",
+            "description": "LED-armatuur 40W",
+            "qty": 25,
+            "unitPrice": 64
+          }
+        ]
+      },
+      "text": "Dear Customer, Thank you for your purchase order PO-24017. We are pleased to confirm the details of your order as follows: \n\nOrder Lines: \n- RL-9 Rail 3m: 200 units at £21.00 each \n- SL-220 Schroef M6 (doos): 20 units at £8.95 each \n- PV-300 Paneelklem: 20 units at £1.15 each \n- BU-16 Buis 16mm (3m): 100 units at £1.95 each \n- LD-40 LED-armatuur 40W: 25 units at £71.68 each \n- WD-15 Wanddoos: 5 units at £2.40 each \n\nOrder Total (excl. VAT): £6401.00 \n\nDelivery Date: February 13, 2027 \n\nThank you for your order and we look forward to serving you. Best regards, Supplier Name",
+      "expected": [
+        "extra_line",
+        "price"
+      ]
+    },
+    {
+      "order": {
+        "number": "PO-24017",
+        "currency": "EUR",
+        "requestedDate": "2027-01-17",
+        "lines": [
+          {
+            "sku": "EB-2",
+            "description": "Eindkap",
+            "qty": 20,
+            "unitPrice": 0.6
+          },
+          {
+            "sku": "SL-220",
+            "description": "Schroef M6 (doos)",
+            "qty": 50,
+            "unitPrice": 8.95
+          },
+          {
+            "sku": "BU-16",
+            "description": "Buis 16mm (3m)",
+            "qty": 200,
+            "unitPrice": 1.95
+          },
+          {
+            "sku": "KT-5",
+            "description": "Kabelbinder 200mm (zak)",
+            "qty": 100,
+            "unitPrice": 2.9
+          }
+        ]
+      },
+      "text": "Order Confirmation\n\n[Invented Company Name]\n123 Supplier Street\nSupplier City\nSupplier Country\nEmail: orders@suppliercompany.com\nPhone: +123 456 7890\n\nCustomer Order Number: PO-24017\n\nDelivered by: 2027-01-17\n\nItem                | Quantity | Unit Price | Total Price\n--------------------|----------|-----------|------------\nEindkap (EB-2)      | 20       | $0.60     | $12.00\nBuis 16mm (3m) (BU-16)| 200      | $1.95     | $390.00\nDimmer LED 250W (DM-250)| 10       | $38.40    | $384.00\n\nOrder Total (excl. VAT): $786.00\n\nThank you for your order.\n\nBest regards,\n[Invented Company Name]",
+      "expected": [
+        "extra_line",
+        "missing_line",
+        "missing_line"
+      ]
+    },
+    {
+      "order": {
+        "number": "PO-24017",
+        "currency": "EUR",
+        "requestedDate": "2027-01-12",
+        "lines": [
+          {
+            "sku": "KT-5",
+            "description": "Kabelbinder 200mm (zak)",
+            "qty": 100,
+            "unitPrice": 2.9
+          },
+          {
+            "sku": "RL-9",
+            "description": "Rail 3m",
+            "qty": 200,
+            "unitPrice": 21
+          }
+        ]
+      },
+      "text": "Beste klant,\n\nHierbij verzenden wij u de bevestiging van uw bestelnummer PO-24017. De besteld-items zullen worden verzonden op 12-01-2027.\n\nLijst overzicht van uw bestelling:\n- Artikel: KT-5, Kabelbinder 200mm (zak), aantal: 100, eenheidsprijs: €2,90\n- Artikel: RL-9, Rail 3m, aantal: 200, eenheidsprijs: €21,00\n\nTotale bestelwaarde ex. BTW: €4490,00\n\nAls u vragen heeft over deze bevestiging, aarzelt u niet om contact met ons op te nemen.\n\nMet vriendelijke groet,\n[Bedrijfsnaam]\n[Adres]\n[Postcode] [Stad]\nTelefoon: [Nummer]\nE-mail: [E-mailadres]",
+      "expected": []
+    },
+    {
+      "order": {
+        "number": "PO-24017",
+        "currency": "EUR",
+        "requestedDate": "2027-02-03",
+        "lines": [
+          {
+            "sku": "WD-15",
+            "description": "Wanddoos",
+            "qty": 50,
+            "unitPrice": 2.4
+          },
+          {
+            "sku": "SL-220",
+            "description": "Schroef M6 (doos)",
+            "qty": 50,
+            "unitPrice": 8.95
+          },
+          {
+            "sku": "LD-40",
+            "description": "LED-armatuur 40W",
+            "qty": 40,
+            "unitPrice": 64
+          },
+          {
+            "sku": "KB-1042",
+            "description": "Kabelgoot 2m",
+            "qty": 50,
+            "unitPrice": 12.5
+          }
+        ]
+      },
+      "text": "Bestelverificatie voor klant PO-24017\n\nGeverifieerde leverdatum: 03-02-2027\n\nArtikel: WD-15, Wanddoos, aantal: 50, eenheidsprijs: €2,40\nArtikel: SL-220, Schroef M6 (doos), aantal: 50, eenheidsprijs: €9,40\nArtikel: LD-40, LED-armatuur 40W, aantal: 40, eenheidsprijs: €69,12\nArtikel: KB-1042, Kabelgoot 2m, aantal: 38, eenheidsprijs: €12,50\nTotaal exclusief BTW: €3829,80",
+      "expected": [
+        "price",
+        "price",
+        "qty"
+      ]
+    },
+    {
+      "order": {
+        "number": "PO-24017",
+        "currency": "EUR",
+        "requestedDate": "2027-01-13",
+        "lines": [
+          {
+            "sku": "AL-40",
+            "description": "Aardlekschakelaar 40A",
+            "qty": 20,
+            "unitPrice": 47.5
+          },
+          {
+            "sku": "KB-1042",
+            "description": "Kabelgoot 2m",
+            "qty": 25,
+            "unitPrice": 12.5
+          },
+          {
+            "sku": "SP-5",
+            "description": "LED-spot 5W",
+            "qty": 50,
+            "unitPrice": 6.75
+          },
+          {
+            "sku": "SL-220",
+            "description": "Schroef M6 (doos)",
+            "qty": 20,
+            "unitPrice": 8.95
+          }
+        ]
+      },
+      "text": "Order Confirmation\n\nCustomer Order Number: PO-24017\n\nDear Customer,\n\nThank you for your recent order. Below are the details of your order confirmation.\n\nDate of Confirmation: [Today's Date]\n\nOrder Lines:\n1. Article AL-40, Aardlekschakelaar 40A - 20 units @ $47.50 = $950.00\n2. Article KB-1042, Kabelgoot 2m - 25 units @ $12.50 = $312.50\n3. Article SP-5, LED-spot 5W - 50 units @ $6.75 = $337.50\n4. Article SL-220, Schroef M6 (doos) - 15 units @ $8.95 = $134.25\n\nOrder Total (excl. VAT): $1734.25\n\nConfirmed Delivery Date: 2027-01-16\n\nWe appreciate your business and look forward to serving you again.\n\nBest regards,\n[Company Name]\n[Company Address]\n[Company Contact Information]",
+      "expected": [
+        "late",
+        "qty"
+      ]
+    },
+    {
+      "order": {
+        "number": "PO-24017",
+        "currency": "EUR",
+        "requestedDate": "2027-01-20",
+        "lines": [
+          {
+            "sku": "RL-9",
+            "description": "Rail 3m",
+            "qty": 200,
+            "unitPrice": 21
+          },
+          {
+            "sku": "KB-1042",
+            "description": "Kabelgoot 2m",
+            "qty": 40,
+            "unitPrice": 12.5
+          },
+          {
+            "sku": "WD-15",
+            "description": "Wanddoos",
+            "qty": 50,
+            "unitPrice": 2.4
+          },
+          {
+            "sku": "BU-16",
+            "description": "Buis 16mm (3m)",
+            "qty": 100,
+            "unitPrice": 1.95
+          },
+          {
+            "sku": "AL-40",
+            "description": "Aardlekschakelaar 40A",
+            "qty": 10,
+            "unitPrice": 47.5
+          }
+        ]
+      },
+      "text": "Bestelverificatie\n\nBedrijfsnaam: Innovatieve Technologieën BV\n\nBestelnummer: PO-24017\nDatum: [Huidige datum]\n\nBeste klant,\n\nBedankt voor uw bestelling. Hierbij verzenden wij uw bestelverificatie.\n\n1. Artikel: RL-9, 'Rail 3m', aantal: 200, prijs per stuk: €21,00\n2. Artikel: BU-16, 'Buis 16mm (3m)', aantal: 100, prijs per stuk: €1,95\n3. Artikel: AL-40, 'Aardlekschakelaar 40A', aantal: 10, prijs per stuk: €47,50\n\nTotaalbedrag (excl. BTW): €4870,00\n\nLeverdatum: 23-01-2027\n\nMocht u vragen of opmerkingen hebben, aarzel dan niet om ons op te bellen.\n\nMet vriendelijke groet,\nInnovatieve Technologieën BV\n",
+      "expected": [
+        "late",
+        "missing_line",
+        "missing_line"
+      ]
+    },
+    {
+      "order": {
+        "number": "PO-24017",
+        "currency": "EUR",
+        "requestedDate": "2027-01-16",
+        "lines": [
+          {
+            "sku": "LD-40",
+            "description": "LED-armatuur 40W",
+            "qty": 50,
+            "unitPrice": 64
+          },
+          {
+            "sku": "WD-15",
+            "description": "Wanddoos",
+            "qty": 20,
+            "unitPrice": 2.4
+          },
+          {
+            "sku": "SP-5",
+            "description": "LED-spot 5W",
+            "qty": 100,
+            "unitPrice": 6.75
+          }
+        ]
+      },
+      "text": "Beste klant, Uw bestelverzoek is met succes verwerkt. Hierbij uw bestelconfirmando voor bestelnummer PO-24017. Uw bestelde producten zullen ingeloket worden op 23-1-2027. Bestelde artikelen en hun prijzen zijn als volgt: 1. LD-40 LED-armatuur 40W, aantal: 50, eenheidsprijs: €64,00 2. WD-15 Wanddoos, aantal: 20, eenheidsprijs: €2,40 3. SP-5 LED-spot 5W, aantal: 100, eenheidsprijs: €6,75 De totaalbedrag uitsluitend van belasting is €3923,00. Wij maken u eraan herinnerd dat deze prijzen exclusief belasting zijn. Voor eventuele vragen of aanvullende informatie kunt u contact opnemen met onze klantenservice. Met vriendelijke groet, [Bedrijfsnaam] Klantenservice [Bedrijfsadres] [Bedrijfstelefoonnummer] [Bedrijfsemailadres]",
+      "expected": [
+        "late"
+      ]
+    },
+    {
+      "order": {
+        "number": "PO-24017",
+        "currency": "EUR",
+        "requestedDate": "2027-01-22",
+        "lines": [
+          {
+            "sku": "AL-40",
+            "description": "Aardlekschakelaar 40A",
+            "qty": 25,
+            "unitPrice": 47.5
+          },
+          {
+            "sku": "LD-40",
+            "description": "LED-armatuur 40W",
+            "qty": 50,
+            "unitPrice": 64
+          }
+        ]
+      },
+      "text": "Beste klant, <br><br>Dank u voor uw bestelling met bestelnummer PO-24017. Hierbij uw bevestiging:<br><br>Artikel: AL-40, Aardlekschakelaar 40A<br>  Aantal: 25<br>  Prijs per stuk: €53,20<br>  Totaal: €1330,00<br><br>Artikel: LD-40, LED-armatuur 40W<br>  Aantal: 38<br>  Prijs per stuk: €64,00<br>  Totaal: €2432,00<br><br>Totaalbedrag exclusief BTW: €3762,00<br><br>Bevestigde leverdatum: 17-01-2027<br><br>Mocht u vragen hebben of veranderingen aanbrengen, neem dan contact met ons op.<br><br>Met vriendelijke groet,<br>Huysen Lichteningscentrum<br>",
+      "expected": [
+        "price",
+        "qty"
+      ]
+    },
+    {
+      "order": {
+        "number": "PO-24017",
+        "currency": "EUR",
+        "requestedDate": "2027-01-15",
+        "lines": [
+          {
+            "sku": "RL-9",
+            "description": "Rail 3m",
+            "qty": 50,
+            "unitPrice": 21
+          },
+          {
+            "sku": "KB-1042",
+            "description": "Kabelgoot 2m",
+            "qty": 100,
+            "unitPrice": 12.5
+          }
+        ]
+      },
+      "text": "Bestelverificatie\n\nBedankt voor uw bestelling met bestelnummer: PO-24017.\n\nUw orde is nu geaccepteerd en de bestelovereenkomsten zijn zoals volgt:\n\nArtikel: RL-9 - Rail 3m\nAantal: 50\nPrijs per stuk: €21,00\nTotaal voor dit artikel: €1050,00\n\nArtikel: KB-1042 - Kabelgoot 2m\nAantal: 75\nPrijs per stuk: €12,50\nTotaal voor dit artikel: €937,50\n\nTotaal bedrag excl. BTW: €1987,50\n\nLeverdatum bevestigd: 22-01-2027\n\nDank voor uw bestelling.\nMet vriendelijke groet,\nGroepen Snellevier BV",
+      "expected": [
+        "late",
+        "qty"
+      ]
+    }
+  ]
+}

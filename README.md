@@ -18,8 +18,8 @@ in luvo-core was changed after these runs. Reader: Ministral 3B, offline on a Ma
 
 | Task | Model does it all ("chatbot way") | luvo-core |
 |---|---|---|
-| Supplier order confirmation vs purchase order (19 documents) | 0/19 | 18/19 |
-| Customer booking request for a suitcase rental (17 messages) | 2/17 | 15/17 |
+| Supplier order confirmation vs purchase order (19 documents) | 0/19 (1/19 on a rerun) | 18/19 (both runs) |
+| Customer booking request for a suitcase rental (17 messages) | 2/17 (both runs) | 15/17 (both runs) |
 
 "Right" means exactly the right differences or decision: nothing missed, nothing invented. The chatbot way invented
 differences in almost every document, also in documents that matched exactly.
@@ -36,7 +36,7 @@ ollama pull ministral-3:3b
 git clone https://github.com/TdkoopmanLuvo/luvo-core && cd luvo-core
 npm ci
 npm test          # unit tests, no model needed
-npm run proof     # the two measurements above, on the saved document sets (about 5 minutes)
+npm run proof     # the two measurements above, on the saved document sets (about 5 minutes on a MacBook Air M4)
 npm run demo      # a page on http://127.0.0.1:4789: chatbot way next to luvo-core (Dutch)
 ```
 
