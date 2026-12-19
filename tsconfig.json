@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "lib": ["ES2023", "dom"], "module": "esnext", "moduleResolution": "bundler",
+    "strict": true, "noUncheckedIndexedAccess": true, "noEmit": true, "skipLibCheck": true, "isolatedModules": true,
+    "resolveJsonModule": true, "types": ["node"], "paths": { "@/*": ["./src/*"] }
+  },
+  "include": ["src", "tests", "demo", "proof"]
+}

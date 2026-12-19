@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>luvo-core demo</title>
+<style>
+  :root { --blue:#0A2E4E; --slate:#334155; --line:#d7dee6; --bg:#f6f8fa; --bad:#9a3412; --good:#166534; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--blue); background: var(--bg); }
+  header { background: var(--blue); color:#fff; padding: 20px 28px; display:flex; flex-wrap:wrap; gap:8px 24px; align-items:baseline; }
+  header h1 { margin:0; font-size: 22px; letter-spacing: .5px; }
+  header p { margin:0; color:#c9d6e3; font-size: 14px; }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 20px 60px; }
+  nav { display:flex; gap:8px; margin-bottom: 18px; }
+  nav button { font: inherit; font-weight:600; border:2px solid var(--blue); background:#fff; color:var(--blue); border-radius:10px; padding:10px 16px; cursor:pointer; min-height:44px; }
+  nav button[aria-pressed="true"] { background: var(--blue); color:#fff; }
+  section[hidden] { display:none; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; }
+  label { display:block; font-weight:600; font-size:14px; margin: 12px 0 6px; }
+  textarea, input { width:100%; font: 14px/1.45 ui-monospace, Menlo, monospace; border:1px solid var(--line); border-radius:8px; padding:10px; color: #111; }
+  .hint { font-size:13px; color: var(--slate); margin: 4px 0 0; }
+  .run { margin-top:14px; font: inherit; font-weight:700; background: var(--blue); color:#fff; border:0; border-radius:10px; padding:12px 20px; cursor:pointer; min-height:44px; }
+  .run:disabled { opacity:.6; cursor: progress; }
+  .cols { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:16px; margin-top:18px; }
+  .cols h2 { margin:0 0 4px; font-size:17px; }
+  .sub { font-size:13px; color: var(--slate); margin:0 0 12px; }
+  ul { margin:0; padding-left:18px; } li { margin: 4px 0; }
+  .ok { color: var(--good); font-weight:600; } .err { color: var(--bad); }
+  .reply { background: var(--bg); border-radius:10px; padding:12px; white-space: pre-wrap; margin-top:8px; }
+  details { margin-top:10px; font-size:13px; color: var(--slate); } pre { white-space: pre-wrap; font-size:12px; }
+  .src { display:block; font: 12px/1.4 ui-monospace, Menlo, monospace; color: var(--slate); background: var(--bg); border-left: 3px solid var(--blue); padding: 3px 8px; margin-top: 3px; }
+  footer { margin-top: 26px; font-size: 13px; color: var(--slate); }
+</style>
+</head>
+<body>
+<header><h1>LUVO · luvo-core demo</h1><p>Draait op deze computer met {{MODEL}}. Er gaat niets naar internet.</p></header>
+<main>
+<nav aria-label="Kies een taak">
+  <button id="t-order" aria-pressed="true">Orderbevestiging controleren</button>
+  <button id="t-booking" aria-pressed="false">Boekingsaanvraag</button>
+</nav>
+
+<section id="order">
+  <div class="card">
+    <label for="o-lines">Jouw inkooporder: één regel per product (artikel | omschrijving | aantal | prijs per stuk)</label>
+    <textarea id="o-lines" rows="4">KB-1042 | Kabelgoot 2m | 40 | 12,50
+SL-220 | Schroef M6 (doos) | 10 | 8,95
+WD-15 | Wanddoos | 30 | 2,40</textarea>
+    <label for="o-date">Gewenste leverdatum</label>
+    <input id="o-date" type="date" value="2027-01-20" style="max-width:220px">
+    <label for="o-conf">Orderbevestiging van de leverancier (tekst uit de mail of pdf)</label>
+    <textarea id="o-conf" rows="9">ORDERBEVESTIGING                     Nr. OB-77120
+Uw order: PO-24017            Leverdatum: 22-01-2027
+
+Art.nr    Omschrijving        Aantal    Stukprijs    Bedrag
+KB-1042   Kabelgoot 2m            40        13,20    528,00
+SL-220    Schroef M6 (doos)       10         8,95     89,50
+                              Subtotaal             617,50</textarea>
+    <p class="hint">Voorbeeld met verzonnen gegevens. Plak gerust een eigen bevestiging; die blijft op deze computer.</p>
+    <button class="run" id="o-run">Vergelijk</button>
+  </div>
+  <div class="cols">
+    <div class="card"><h2>Zoals een chatbot</h2><p class="sub">Het model vergelijkt zelf. Geen bron.</p><div id="o-chat">Nog niet gedraaid.</div></div>
+    <div class="card"><h2>Met luvo-core</h2><p class="sub">Het model leest alleen; code controleert en vergelijkt. Elke uitkomst met bron.</p><div id="o-core">Nog niet gedraaid.</div></div>
+  </div>
+</section>
+
+<section id="booking" hidden>
+  <div class="card">
+    <label for="b-msg">Bericht van een klant (app, mail of formulier)</label>
+    <textarea id="b-msg" rows="4">Hoi ik ben Sanne, ik ben terug op 30 januari, vertrek 24 januari. Kan ik een cabinekoffer huren? postcode 1012ab</textarea>
+    <p class="hint">Voorbeeld met een verzonnen klant. Regels: alleen Amsterdam, 3 cabinekoffers, €19 per reis.</p>
+    <button class="run" id="b-run">Verwerk aanvraag</button>
+  </div>
+  <div class="cols">
+    <div class="card"><h2>Zoals een chatbot</h2><p class="sub">Het model beslist en schrijft het antwoord.</p><div id="b-chat">Nog niet gedraaid.</div></div>
+    <div class="card"><h2>Met luvo-core</h2><p class="sub">Het model leest alleen; code beslist en schrijft het antwoord.</p><div id="b-core">Nog niet gedraaid.</div></div>
+  </div>
+</section>
+<footer>luvo-core · Luvo · info@getluvo.nl</footer>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const eur = (n) => "€" + Number(n).toFixed(2).replace(".", ",");
+for (const [btn, sec, other, otherSec] of [["t-order","order","t-booking","booking"],["t-booking","booking","t-order","order"]]) {
+  $(btn).onclick = () => { $(btn).setAttribute("aria-pressed","true"); $(other).setAttribute("aria-pressed","false"); $(sec).hidden = false; $(otherSec).hidden = true; };
+}
+const LABEL = {
+  price: (f) => `Prijs anders bij ${esc(f.sku)}: besteld ${eur(f.ordered)}, bevestigd ${eur(f.confirmed)}`,
+  qty: (f) => `Aantal anders bij ${esc(f.sku)}: besteld ${f.ordered}, bevestigd ${f.confirmed}`,
+  missing_line: (f) => `Niet bevestigd: ${esc(f.sku)}`,
+  extra_line: (f) => `Extra regel die je niet bestelde: ${esc(f.description)}`,
+  late: (f) => `Te laat: gevraagd ${f.requested}, bevestigd ${f.confirmed}`,
+  total_mismatch: (f) => `Totaal klopt niet: regels samen ${eur(f.linesSum)}, bevestigd totaal ${eur(f.total)}`,
+};
+const KIND = { accept: "Accepteren", ask: "Om gegevens vragen", decline: "Afwijzen" };
+const REASON = { outside_area: "buiten Amsterdam", in_past: "datum voorbij", fully_booked: "volgeboekt", size_on_request: "maat op aanvraag" };
+const secs = (s) => `<p class="sub">${s.toFixed(1)} seconden</p>`;
+async function post(url, body) {
+  const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  return r.json();
+}
+$("o-run").onclick = async () => {
+  $("o-run").disabled = true; $("o-chat").textContent = $("o-core").textContent = "Bezig…";
+  try {
+    const out = await post("/api/order", { lines: $("o-lines").value, requestedDate: $("o-date").value, confirmation: $("o-conf").value });
+    if (out.error) throw new Error(out.error);
+    $("o-chat").innerHTML = Array.isArray(out.chat)
+      ? (out.chat.length ? `<ul>${out.chat.map((f) => `<li>${esc(f.kind)}: ${esc(f.detail)}</li>`).join("")}</ul>` : `<p class="ok">Geen afwijkingen</p>`) + secs(out.chatSeconds)
+      : `<p class="err">Geen bruikbaar antwoord</p>`;
+    const c = out.core;
+    $("o-core").innerHTML = c.findings
+      ? (c.findings.length ? `<ul>${c.findings.map((f) => `<li>${LABEL[f.kind](f)}<span class="src">${f.source ? "Bron: " + esc(f.source) : "Bron: staat niet in de bevestiging"}</span></li>`).join("")}</ul>` : `<p class="ok">Geen afwijkingen</p>`) + secs(out.coreSeconds)
+        + `<details><summary>Wat het model las</summary><pre>${esc(JSON.stringify(c.read, null, 1))}</pre></details>`
+      : `<p class="err">Kon de bevestiging niet betrouwbaar lezen (${esc(c.error)})</p>`;
+  } catch (e) { $("o-chat").innerHTML = $("o-core").innerHTML = `<p class="err">${esc(e.message)}. Draait Ollama?</p>`; }
+  $("o-run").disabled = false;
+};
+$("b-run").onclick = async () => {
+  $("b-run").disabled = true; $("b-chat").textContent = $("b-core").textContent = "Bezig…";
+  try {
+    const out = await post("/api/booking", { message: $("b-msg").value });
+    if (out.error) throw new Error(out.error);
+    const ch = out.chat;
+    $("b-chat").innerHTML = ch.decision
+      ? `<p><b>${esc(KIND[ch.decision] ?? ch.decision)}</b>${ch.from ? ` · ${esc(ch.from)} t/m ${esc(ch.to)}` : ""}</p><div class="reply">${esc(ch.reply)}</div>` + secs(out.chatSeconds)
+      : `<p class="err">Geen bruikbaar antwoord</p>`;
+    const c = out.core;
+    $("b-core").innerHTML = c.decision
+      ? `<p><b>${esc(KIND[c.decision.kind])}</b>${c.decision.from ? ` · ${esc(c.decision.from)} t/m ${esc(c.decision.to)}` : ""}${c.decision.reason ? ` · ${esc(REASON[c.decision.reason])}` : ""}</p><div class="reply">${esc(c.reply)}</div>${c.evidence && c.evidence.length ? `<span class="src">Uit het bericht: ${c.evidence.map((e) => "“" + esc(e) + "”").join(", ")}</span>` : ""}` + secs(out.coreSeconds)
+        + `<details><summary>Wat het model las${c.fixes.length ? ` (${c.fixes.length} gecorrigeerd uit het bericht)` : ""}</summary><pre>${esc(JSON.stringify(c.read, null, 1))}</pre></details>`
+      : `<p class="err">Kon het bericht niet betrouwbaar lezen (${esc(c.error)})</p>`;
+  } catch (e) { $("b-chat").innerHTML = $("b-core").innerHTML = `<p class="err">${esc(e.message)}. Draait Ollama?</p>`; }
+  $("b-run").disabled = false;
+};
+</script>
+</body>
+</html>

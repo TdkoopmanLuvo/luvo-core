@@ -1,0 +1,71 @@
+# luvo-core
+
+**Make a small local language model reliable for business documents.**
+The model only reads. luvo-core checks what it read against the source text, overrides it with what is literally
+written there, asks the model to repair the rest, and leaves every decision to plain code. Every outcome points at
+the line of the document it rests on. Nothing leaves your computer.
+
+- **Private:** runs offline. `ollamaGenerator` refuses any AI server that is not on your own computer unless you pass `allowRemote: true`. No telemetry.
+- **Small:** the library is about 70 kB. The model ([Ministral 3B](https://ollama.com/library/ministral-3)) is a one-time 3 GB download.
+- **Fast:** median 4 seconds per document on a MacBook Air M4 (up to about 20 s when a repair round is needed).
+- **Checkable:** every finding comes with its source line, and the model never decides anything.
+
+## Measured on documents it had never seen
+
+Code draws the facts (an order and what the supplier confirms, or a customer's booking), and another local model
+(Qwen 2.5 7B) writes the document in its own words and layout. The right answer comes from the drawn facts. Nothing
+in luvo-core was changed after these runs. Reader: Ministral 3B, offline on a MacBook Air M4.
+
+| Task | Model does it all ("chatbot way") | luvo-core |
+|---|---|---|
+| Supplier order confirmation vs purchase order (19 documents) | 0/19 | 18/19 |
+| Customer booking request for a suitcase rental (17 messages) | 2/17 | 15/17 |
+
+"Right" means exactly the right differences or decision: nothing missed, nothing invented. The chatbot way invented
+differences in almost every document, also in documents that matched exactly.
+
+**What is not proven yet:** every test document was written by a model, not by a real supplier or customer. The
+misses are listed in `proof/data` and in the results files `npm run proof` writes.
+
+## Run it yourself
+
+Needs a Mac or PC with [Ollama](https://ollama.com) and Node 20 or newer.
+
+```sh
+ollama pull ministral-3:3b
+git clone https://github.com/TdkoopmanLuvo/luvo-core && cd luvo-core
+npm ci
+npm test          # unit tests, no model needed
+npm run proof     # the two measurements above, on the saved document sets (about 5 minutes)
+npm run demo      # a page on http://127.0.0.1:4789: chatbot way next to luvo-core (Dutch)
+```
+
+To draw new document sets, delete `proof/data/orders-1.json` (or set `HO_SEED`) and `ollama pull qwen2.5:7b` for
+the writer.
+
+## Use it
+
+```ts
+import { ollamaGenerator, runReliable } from "./src/luvo-core";
+import { ConfirmationSchema, READ_PROMPT, compareWithOrder, evidence, orderCheckTask } from "./src/luvo-core/order-check/task";
+
+const read = ollamaGenerator({ model: "ministral-3:3b", schema: ConfirmationSchema, system: () => READ_PROMPT, user: (i) => i.confirmationText });
+const result = await runReliable(orderCheckTask, read, { order, confirmationText });
+if (result.ok) {
+  for (const f of compareWithOrder(order, result.spec)) console.log(f.kind, evidence(f, result.spec, confirmationText));
+}
+```
+
+## Make your own task
+
+A task is four small functions: `parse` (validate the model's JSON with zod), `align` (overwrite what the source
+states plainly, without a model call), `checks` (problems such as a number that is not in the source,
+`isGroundedNumber`, sent back for repair) and `missing` (what to ask a person for). `runReliable(task, generate,
+input)` runs generate → parse → align → checks → repair. See `src/luvo-core/order-check` and `src/luvo-core/booking`.
+
+## License
+
+Free for noncommercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). For use in a business,
+mail info@getluvo.nl. Models are not included; see [NOTICE.md](NOTICE.md).
+
+Made by [Luvo](https://getluvo.nl) in the Netherlands.

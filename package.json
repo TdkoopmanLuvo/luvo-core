@@ -1,0 +1,17 @@
+{
+  "name": "luvo-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Make a small local language model reliable for business documents: the model reads, code checks and decides, every outcome points at its source line.",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "demo": "vitest run --config demo/vitest.config.ts",
+    "proof": "HO=1 vitest run --config proof/vitest.config.ts"
+  },
+  "dependencies": { "zod": "4.6.7" },
+  "devDependencies": { "@types/node": "^26.6.4", "typescript": "^5.9.3", "vitest": "^4.1.11" }
+}
