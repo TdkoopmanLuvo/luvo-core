@@ -21,6 +21,10 @@ in luvo-core was changed after these runs. Reader: Ministral 3B, offline on a Ma
 | Supplier order confirmation vs purchase order (19 documents) | 0/19 (1/19 on a rerun) | 18/19 (both runs) |
 | Customer booking request for a suitcase rental (17 messages) | 2/17 (both runs) | 15/17 (both runs) |
 
+Same sets read by `luvo-core:0.1` (Qwen 2.5 7B with a system prompt, the model that already runs Luvo's game
+server): order confirmations chatbot way 3/19, luvo-core 19/19; booking requests 4/17 vs 15/17. Note that Qwen 2.5 7B
+also wrote these documents, which may make them easier for it to read.
+
 "Right" means exactly the right differences or decision: nothing missed, nothing invented. The chatbot way invented
 differences in almost every document, also in documents that matched exactly.
 
