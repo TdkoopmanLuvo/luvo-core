@@ -12,10 +12,11 @@ the line of the document it rests on. Nothing leaves your computer.
 
 ## Luvo Core for Mac (free download)
 
-**[Download Luvo-Core-Mac.zip](https://github.com/TdkoopmanLuvo/luvo-core/raw/main/app/mac/Luvo-Core-Mac.zip)** (0.9 MB, sha256 `f7beb560…a77e2`).
+**[Download Luvo-Core-Mac.zip](https://github.com/TdkoopmanLuvo/luvo-core/raw/main/app/mac/Luvo-Core-Mac.zip)** (0.9 MB, sha256 `906f16f9…3461a`).
 Check an invoice against your quote, an order confirmation against your order, or answer a booking request, on your own
 Mac. It also checks whether an invoice is fake (changed bank account, look-alike sender, pressure) against your own
-supplier list, and whether a document hides instructions for an AI (Luvo Core Guard). After installing it needs no internet; nothing leaves your computer.
+supplier list, and whether a document hides instructions for an AI (Luvo Core Guard). Optional: a virus scan for
+attachments and downloads with ClamAV (Guard Pro trial, about 190 MB extra, fetched from Cisco). After installing it needs no internet; nothing leaves your computer.
 
 1. Unzip and double-click **Installeer Luvo Core.command** (if macOS blocks it: right-click → Open, once). It fetches
    llama.cpp (~20 MB, MIT) and Qwen2.5 1.5B Instruct (1.1 GB, Apache-2.0) once and checks both by sha256.
