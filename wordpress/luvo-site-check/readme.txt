@@ -2,7 +2,7 @@
 Contributors: luvo
 Tags: security, security check, headers, hidden text, prompt injection
 Requires at least: 6.5
-Tested up to: 6.9
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
