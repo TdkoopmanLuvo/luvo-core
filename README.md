@@ -10,6 +10,23 @@ the line of the document it rests on. Nothing leaves your computer.
 - **Fast:** median 4 seconds per document on a MacBook Air M4 (up to about 20 s when a repair round is needed).
 - **Checkable:** every finding comes with its source line, and the model never decides anything.
 
+## Luvo Core for Mac (free download)
+
+**[Download Luvo-Core-Mac.zip](https://github.com/TdkoopmanLuvo/luvo-core/raw/main/app/mac/Luvo-Core-Mac.zip)** (0.9 MB, sha256 `906f16f9…3461a`).
+Check an invoice against your quote, an order confirmation against your order, or answer a booking request, on your own
+Mac. It also checks whether an invoice is fake (changed bank account, look-alike sender, pressure) against your own
+supplier list, and whether a document hides instructions for an AI (Luvo Core Guard). Optional: a virus scan for
+attachments and downloads with ClamAV (Guard Pro trial, about 190 MB extra, fetched from Cisco). After installing it needs no internet; nothing leaves your computer.
+
+1. Unzip and double-click **Installeer Luvo Core.command** (if macOS blocks it: right-click → Open, once). It fetches
+   llama.cpp (~20 MB, MIT) and Qwen2.5 1.5B Instruct (1.1 GB, Apache-2.0) once and checks both by sha256.
+2. Double-click **Luvo Core.command**: your browser opens Luvo Core on 127.0.0.1.
+3. **Verwijder Luvo Core.command** removes everything.
+
+Needs Apple silicon (M1 or newer) and 2 GB free; uses about 1.1 GB, which does not grow (no documents, no logs kept).
+Measured on a MacBook Air M4 with documents it had never seen: order confirmations 20/20, booking requests 20/21;
+when the model has to read, about 1 second.
+
 ## Measured on documents it had never seen
 
 Code draws the facts (an order and what the supplier confirms, or a customer's booking), and another local model
