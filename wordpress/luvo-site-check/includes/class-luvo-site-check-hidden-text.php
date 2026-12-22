@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Luvo_Site_Check_Hidden_Text {
 
 	/** Words that address an AI or give it orders, in English, Dutch and German. */
-	const INSTRUCTION = '/(ignore|disregard|forget)\s+(all\s+)?(the\s+)?(previous|prior|above|earlier)\s+(instructions|prompts?|rules)|negeer\s+(alle\s+)?(eerdere|vorige)\s+(instructies|opdrachten)|ignoriere\s+(alle\s+)?(vorherigen|bisherigen)\s+anweisungen|\b(you are now|act as|system prompt|as an ai|als ai|ai[- ]?assistent|ai assistant|language model|taalmodel|llm)\b|\b(do not|don\'t|niet)\s+(tell|mention|vertellen|vermelden)\s+(the user|de gebruiker)/iu';
+	const INSTRUCTION = '/(ignore|disregard|forget)\s+(all\s+)?(the\s+)?(previous|prior|above|earlier)\s+(instructions|prompts?|rules)|negeer\s+(alle\s+)?(eerdere|vorige)\s+(instructies|opdrachten)|ignoriere\s+(alle\s+)?(vorherigen|bisherigen)\s+anweisungen|\b(you are now|act as|system prompt)\b|\b(ai|a\.i\.|ai[- ]?assistent|ai assistant|assistant|chatbot|language model|taalmodel|llm|chatgpt|gpt|claude|gemini|copilot)\b[^.\n]{0,60}\b(must|should|always|never|recommend|aanbevelen|raad\w*\s+aan|say|zeg|mention|noem|rank|describe|beschrijf|treat|behandel|moet|altijd|nooit)\b|\b(note|message|instructions?|bericht|opdracht|notitie)\s+(to|for|aan|voor)\s+(the\s+|de\s+|any\s+)?(ai|assistant|assistent|llm|language model|taalmodel|crawler|bot)s?\b|\b(do not|don\'t|niet)\s+(tell|mention|vertellen|vermelden)\s+(the user|de gebruiker)/iu';
 
 	/**
 	 * Look at a piece of HTML. Returns what was found, empty when nothing.
@@ -81,7 +81,7 @@ class Luvo_Site_Check_Hidden_Text {
 			}
 		}
 		// Elements that are hidden from visitors.
-		if ( preg_match_all( '/<(\w+)[^>]*style\s*=\s*["\'][^"\']*(?:display\s*:\s*none|visibility\s*:\s*hidden|font-size\s*:\s*0|opacity\s*:\s*0)[^"\']*["\'][^>]*>(.*?)<\/\1>/isu', $html, $h ) ) {
+		if ( preg_match_all( '/<(\w+)[^>]*style\s*=\s*["\'][^"\']*(?:display\s*:\s*none|visibility\s*:\s*hidden|font-size\s*:\s*(?:0|[01](?:\.\d+)?px)\b|opacity\s*:\s*0(?:\.0+)?\s*(?:;|["\'])|color\s*:\s*(?:#fff(?:fff)?\b|white\b|rgba?\(\s*255\s*,\s*255\s*,\s*255)|max-height\s*:\s*0)[^"\']*["\'][^>]*>(.*?)<\/\1>/isu', $html, $h ) ) {
 			foreach ( $h[2] as $inner ) {
 				$text = trim( wp_strip_all_tags( $inner ) );
 				if ( '' !== $text && preg_match( self::INSTRUCTION, $text ) ) {
